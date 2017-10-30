@@ -1,1 +1,1 @@
-[Author Homepage](https://www.xnite.me/)
+[Author Homepage](https://www.xnite.me/) | [Twitter](https://twitter.com/xnite)
