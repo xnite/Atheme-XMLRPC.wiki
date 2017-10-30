@@ -71,5 +71,6 @@ $Atheme->nsCertList();
 
 ### nsCertList Output
 
-**Kind**: array()
+**Kind**: array()  
+
 **Contents**: fingerprints
