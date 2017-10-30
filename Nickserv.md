@@ -43,6 +43,36 @@ $Atheme->nsLogout();
     }
 ?>
 ```
+
+## nsSet
+### Method
+
+```php
+$Atheme->nsSet(key, value);
+```
+
+### nsSet Example
+
+```php
+<?php
+    session_start();
+    require_once("Atheme-XMLRPC.php");
+    $Atheme = new Atheme("127.0.0.1");
+    $reply = $Atheme->nsSet("KEY", "VALUE")
+    if(!is_array($reply))
+    {
+        $_SESSION['authtoken'] = $reply;
+    } else {
+        // handle bad login
+    }
+?>
+```
+
+### nsSet Output
+
+**Returns**: 'string'
+**Contents**: Response
+
 ## nsCert
 ### Method
 
@@ -50,7 +80,7 @@ $Atheme->nsLogout();
 $Atheme->nsCertList();
 ```
 
-### CertList Example
+### nsCertList Example
 ```PHP
 <?php
     session_start();
