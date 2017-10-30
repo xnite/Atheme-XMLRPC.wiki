@@ -86,7 +86,7 @@ $Atheme->nickserv->setMeta(key, value)
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $reply = $Atheme->SERVICE->COMMAND("KEY", "VALUE")
+    $reply = $Atheme->nickserv->setMeta("KEY", "VALUE")
     if(!is_array($reply))
     {
         $_SESSION['authtoken'] = $reply;
@@ -95,3 +95,32 @@ $Atheme->nickserv->setMeta(key, value)
     }
 ?>
 ```
+
+## Info
+### Method
+
+```php
+$Atheme->nickserv->Info(account);
+```
+
+### Info Example
+
+```php
+<?php
+    session_start();
+    require_once("Atheme-XMLRPC.php");
+    $Atheme = new Atheme("127.0.0.1");
+    $reply = $Atheme->nickserv->Info("ACCOUNT");
+    if(!is_array($reply))
+    {
+        $_SESSION['authtoken'] = $reply;
+    } else {
+        // handle errors
+    }
+?>
+```
+
+### Info Output
+
+**Returns**: object  
+**Contents**: Response
