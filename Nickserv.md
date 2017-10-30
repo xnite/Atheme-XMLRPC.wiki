@@ -21,6 +21,11 @@ Returns a string containing the auth token. On failed request returns an array c
 ?>
 ```
 ## Logout
+### Method
+```PHP
+$Atheme->nsIdentify()
+```
+
 ### Logout Example
 ```PHP
 <?php
