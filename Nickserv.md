@@ -71,9 +71,5 @@ $Atheme->nsCertList();
 
 ### nsCertList Output
 
-```
-Fingerprint list for XXXX:
-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-End of XXXX fingerprint list.
-```
+**Kind**: array()
+**Contents**: fingerprints
