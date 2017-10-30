@@ -72,3 +72,10 @@ $Atheme->nickserv->Set(key, value);
 
 **Returns**: 'string'  
 **Contents**: Response
+
+## Set Meta
+### Method
+
+```php
+$Atheme->nickserv->setMeta(key, value)
+```
