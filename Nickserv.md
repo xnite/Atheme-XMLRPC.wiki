@@ -23,7 +23,7 @@ Returns a string containing the auth token. On failed request returns an array c
 ## Logout
 ### Method
 ```PHP
-$Atheme->nsIdentify()
+$Atheme->nsLogout();
 ```
 
 ### Logout Example
@@ -42,4 +42,38 @@ $Atheme->nsIdentify()
         //Handle bad logout
     }
 ?>
+```
+## nsCert
+### Method
+
+```php
+$Atheme->nsCertList();
+```
+
+### CertList Example
+```PHP
+<?php
+    session_start();
+    require_once("Atheme-XMLRPC.php");
+    $Atheme = new Atheme("127.0.0.1");
+    if(isset($_SESSION['authToken']))
+    {
+        $Atheme->authToken = $_SESSION['authToken'];
+        $Atheme->nsCertList();
+        $Atheme->nsLogout();
+        session_destroy();
+    } else {
+        session_destroy();
+        //Handle bad logout
+    }
+?>
+```
+
+### nsCertList Output
+
+```
+Fingerprint list for XXXX:
+- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+End of XXXX fingerprint list.
 ```
