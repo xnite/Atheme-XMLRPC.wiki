@@ -2,7 +2,7 @@
 ## Login
 ### Method
 ```PHP
-$Atheme->nsIdentify(nickname, password)
+$Atheme->nickserv->Identify(nickname, password)
 ```
 Returns a string containing the auth token. On failed request returns an array containing error code and message.
 ### Login example
@@ -23,7 +23,7 @@ Returns a string containing the auth token. On failed request returns an array c
 ## Logout
 ### Method
 ```PHP
-$Atheme->nsLogout();
+$Atheme->nickserv->Logout();
 ```
 
 ### Logout Example
@@ -48,7 +48,7 @@ $Atheme->nsLogout();
 ### Method
 
 ```php
-$Atheme->nsSet(key, value);
+$Atheme->nickserv->Set(key, value);
 ```
 
 ### nsSet Example
@@ -72,34 +72,3 @@ $Atheme->nsSet(key, value);
 
 **Returns**: 'string'  
 **Contents**: Response
-
-## nsCert
-### Method
-
-```php
-$Atheme->nsCertList();
-```
-
-### nsCertList Example
-```PHP
-<?php
-    session_start();
-    require_once("Atheme-XMLRPC.php");
-    $Atheme = new Atheme("127.0.0.1");
-    if(isset($_SESSION['authToken']))
-    {
-        $Atheme->authToken = $_SESSION['authToken'];
-        $Atheme->nickserv->CertList();
-        $Atheme->nickserv->Logout();
-        session_destroy();
-    } else {
-        session_destroy();
-        //Handle bad logout
-    }
-?>
-```
-
-### nsCertList Output
-
-**Returns**: array()  
-**Contents**: fingerprints
