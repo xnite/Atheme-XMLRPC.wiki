@@ -1,0 +1,1 @@
+For assistance with this Atheme-XMLRPC library please join us on IRC at [irc.buddy.im](https://buddy.im/) / #DevDen
