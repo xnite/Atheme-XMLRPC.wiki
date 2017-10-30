@@ -5,7 +5,6 @@
 $Atheme->nsIdentify(nickname, password)
 ```
 Returns a string containing the auth token. On failed request returns an array containing error code and message.
-
 ### Login example
 ```PHP
 <?php
@@ -21,6 +20,7 @@ Returns a string containing the auth token. On failed request returns an array c
     }
 ?>
 ```
+## Logout
 ### Logout Example
 ```PHP
 <?php
