@@ -11,7 +11,7 @@ Returns a string containing the auth token. On failed request returns an array c
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $reply = $Atheme->nsIdentify("Nickname", "Password")
+    $reply = $Atheme->nickserv->Identify("Nickname", "Password")
     if(!is_array($reply))
     {
         $_SESSION['authtoken'] = $reply;
@@ -35,7 +35,7 @@ $Atheme->nsLogout();
     if(isset($_SESSION['authToken']))
     {
         $Atheme->authToken = $_SESSION['authToken'];
-        $Atheme->nsLogout();
+        $Atheme->nickserv->Logout();
         session_destroy();
     } else {
         session_destroy();
@@ -58,7 +58,7 @@ $Atheme->nsSet(key, value);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $reply = $Atheme->nsSet("KEY", "VALUE")
+    $reply = $Atheme->nickserv->Set("KEY", "VALUE")
     if(!is_array($reply))
     {
         $_SESSION['authtoken'] = $reply;
@@ -70,7 +70,7 @@ $Atheme->nsSet(key, value);
 
 ### nsSet Output
 
-**Returns**: 'string'
+**Returns**: 'string'  
 **Contents**: Response
 
 ## nsCert
@@ -89,8 +89,8 @@ $Atheme->nsCertList();
     if(isset($_SESSION['authToken']))
     {
         $Atheme->authToken = $_SESSION['authToken'];
-        $Atheme->nsCertList();
-        $Atheme->nsLogout();
+        $Atheme->nickserv->CertList();
+        $Atheme->nickserv->Logout();
         session_destroy();
     } else {
         session_destroy();
@@ -102,5 +102,4 @@ $Atheme->nsCertList();
 ### nsCertList Output
 
 **Returns**: array()  
-
 **Contents**: fingerprints
