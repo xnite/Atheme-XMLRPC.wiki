@@ -89,9 +89,7 @@ $Atheme->nickserv->setMeta(key, value)
     $reply = $Atheme->nickserv->setMeta("KEY", "VALUE")
     if(!is_array($reply))
     {
-        $_SESSION['authtoken'] = $reply;
-    } else {
-        // handle bad login
+        // do stuff
     }
 ?>
 ```
@@ -113,9 +111,7 @@ $Atheme->nickserv->Info(account);
     $reply = $Atheme->nickserv->Info("ACCOUNT");
     if(!is_array($reply))
     {
-        $_SESSION['authtoken'] = $reply;
-    } else {
-        // handle errors
+        // do stuff
     }
 ?>
 ```
