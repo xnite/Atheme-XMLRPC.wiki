@@ -83,15 +83,15 @@ $Atheme->nickserv->setMeta(key, value)
 ### setMeta Example
 ```php
 <?php
-session_start();
-require_once("Atheme-XMLRPC.php");
-$Atheme = new Atheme("127.0.0.1");
-$reply = $Atheme->SERVICE->COMMAND("KEY", "VALUE")
-if(!is_array($reply))
-{
-    $_SESSION['authtoken'] = $reply;
-} else {
-    // handle bad login
-}
+    session_start();
+    require_once("Atheme-XMLRPC.php");
+    $Atheme = new Atheme("127.0.0.1");
+    $reply = $Atheme->SERVICE->COMMAND("KEY", "VALUE")
+    if(!is_array($reply))
+    {
+        $_SESSION['authtoken'] = $reply;
+    } else {
+        // handle bad login
+    }
 ?>
 ```
