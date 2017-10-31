@@ -5,7 +5,7 @@
 $Atheme->hostserv->Request(hostname);
 ```
 
-### Example
+### Request Example
 
 ```php
 <?php
@@ -21,3 +21,8 @@ $Atheme->hostserv->Request(hostname);
     $Atheme->nickserv->Logout();
 ?>
 ```
+
+### Request Output
+
+**Returns**: string  
+**Contents**: Response
