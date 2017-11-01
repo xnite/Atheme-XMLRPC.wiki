@@ -1,5 +1,5 @@
 # Authentication
-## Login
+## Identify
 ### Method
 ```PHP
 $Atheme->nickserv->identify(nickname, password)
@@ -44,21 +44,27 @@ $Atheme->nickserv->Logout();
 ?>
 ```
 
-## nsSet
+### Logout Output
+
+**Returns**: string  
+**Contents**: Response
+
+# Functions
+## Set
 ### Method
 
 ```php
 $Atheme->nickserv->Set(key, value);
 ```
 
-### nsSet Example
+### Set Example
 
 ```php
 <?php
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $reply = $Atheme->nickserv->Set("KEY", "VALUE")
+    $reply = $Atheme->nickserv->set("KEY", "VALUE")
     if(!is_array($reply))
     {
         $_SESSION['authtoken'] = $reply;
@@ -68,9 +74,9 @@ $Atheme->nickserv->Set(key, value);
 ?>
 ```
 
-### nsSet Output
+### Set Output
 
-**Returns**: 'string'  
+**Returns**: string  
 **Contents**: Response
 
 ## Set Meta
@@ -94,11 +100,16 @@ $Atheme->nickserv->setMeta(key, value)
 ?>
 ```
 
+### setMeta Output
+
+**Returns**: string  
+**Contents**: Response
+
 ## Info
 ### Method
 
 ```php
-$Atheme->nickserv->Info(account);
+$Atheme->nickserv->info(account);
 ```
 
 ### Info Example
@@ -108,7 +119,7 @@ $Atheme->nickserv->Info(account);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $reply = $Atheme->nickserv->Info("ACCOUNT");
+    $reply = $Atheme->nickserv->info("ACCOUNT");
     if(!is_array($reply))
     {
         // do stuff
