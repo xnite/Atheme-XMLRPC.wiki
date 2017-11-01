@@ -12,7 +12,6 @@ $Atheme->chanserv->register(channel);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $authToken = $Atheme->nickserv->Identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->chanserv->register("#channel");
     if(!is_array($reply))
     {
@@ -42,7 +41,6 @@ $Atheme->chanserv->akickAdd(channel, mask, duration, reason);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $authToken = $Atheme->nickserv->Identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->chanserv->akickAdd("#spamchan", "lamenick!lameuser@lame.host.mask", "7d", "User is lame");
     // $reply = $Atheme->chanserv->akickAdd("#spamchan", "lameaccount", "7d", "Lame account is lame");
     if(!is_array($reply))
@@ -73,7 +71,6 @@ $Atheme->chanserv->akickDel(channel, usermask);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $authToken = $Atheme->nickserv->Identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->chanserv->request("#goodchan", "some!mistunderstood@host.mask");
     // $reply = $Atheme->chanserv->akickDel("#goodchan", "misunderstood_account");
     if(!is_array($reply))
@@ -104,7 +101,6 @@ $Atheme->chanserv->info(channel);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $authToken = $Atheme->nickserv->Identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->chanserv->info("#somechan");
     if(!is_array($reply))
     {
@@ -134,7 +130,6 @@ $Atheme->chanserv->akickList(channel);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $authToken = $Atheme->nickserv->Identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->chanserv->akickList("#somechannel")
     if(!is_array($reply))
     {

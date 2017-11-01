@@ -2,7 +2,7 @@
 ## Login
 ### Method
 ```PHP
-$Atheme->nickserv->Identify(nickname, password)
+$Atheme->nickserv->identify(nickname, password)
 ```
 Returns a string containing the auth token. On failed request returns an array containing error code and message.
 ### Login example
@@ -11,7 +11,7 @@ Returns a string containing the auth token. On failed request returns an array c
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $reply = $Atheme->nickserv->Identify("Nickname", "Password")
+    $reply = $Atheme->nickserv->identify("Nickname", "Password")
     if(!is_array($reply))
     {
         $_SESSION['authtoken'] = $reply;

@@ -12,7 +12,7 @@ $Atheme->memoserv->send(to, message_string);
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $authToken = $Atheme->nickserv->Identify("NICKNAME", "PASSWORD");
+    $authToken = $Atheme->nickserv->identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->memoserv->send("somenick", "You're a lamer");
     if(!is_array($reply))
     {
@@ -42,7 +42,7 @@ $Atheme->memoserv->list();
     session_start();
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("127.0.0.1");
-    $authToken = $Atheme->nickserv->Identify("NICKNAME", "PASSWORD");
+    $authToken = $Atheme->nickserv->identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->memoserv->list();
     if(!is_array($reply))
     {
