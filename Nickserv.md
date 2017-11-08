@@ -12,7 +12,7 @@ Returns a string containing the auth token. On failed request returns an array c
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->identify("Nickname", "Password")
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         $_SESSION['authtoken'] = $reply;
     } else {
@@ -65,7 +65,7 @@ $Atheme->nickserv->Set(key, value);
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->set("KEY", "VALUE")
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         $_SESSION['authtoken'] = $reply;
     } else {
@@ -93,7 +93,7 @@ $Atheme->nickserv->setMeta(key, value)
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->setMeta("KEY", "VALUE")
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         // do stuff
     }
@@ -120,7 +120,7 @@ $Atheme->nickserv->info(account);
     require_once("Atheme-XMLRPC.php");
     $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->info("ACCOUNT");
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         // do stuff
     }
