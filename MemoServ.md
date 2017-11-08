@@ -14,7 +14,7 @@ $Atheme->memoserv->send(to, message_string);
     $Atheme = new Atheme("127.0.0.1");
     $authToken = $Atheme->nickserv->identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->memoserv->send("somenick", "You're a lamer");
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         // do stuff
     }
@@ -24,8 +24,8 @@ $Atheme->memoserv->send(to, message_string);
 
 ### Send Output
 
-**Returns**: string  
-**Contents**: Response
+**Returns**: object  
+**Contents**: ReplyObject
 
 ***
 ## List
@@ -44,7 +44,7 @@ $Atheme->memoserv->list();
     $Atheme = new Atheme("127.0.0.1");
     $authToken = $Atheme->nickserv->identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->memoserv->list();
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         // do stuff
     }
@@ -54,7 +54,7 @@ $Atheme->memoserv->list();
 
 ### Request Output
 
-**Returns**: string  
-**Contents**: Response
+**Returns**: object  
+**Contents**: ReplyObject
 
 ***
