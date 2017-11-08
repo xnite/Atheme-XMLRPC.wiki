@@ -10,7 +10,7 @@ Returns a string containing the auth token. On failed request returns an array c
 <?php
     session_start();
     require_once("Atheme-XMLRPC.php");
-    $Atheme = new Atheme("127.0.0.1");
+    $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->identify("Nickname", "Password")
     if(!is_array($reply))
     {
@@ -31,7 +31,7 @@ $Atheme->nickserv->Logout();
 <?php
     session_start();
     require_once("Atheme-XMLRPC.php");
-    $Atheme = new Atheme("127.0.0.1");
+    $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     if(isset($_SESSION['authToken']))
     {
         $Atheme->authToken = $_SESSION['authToken'];
@@ -63,7 +63,7 @@ $Atheme->nickserv->Set(key, value);
 <?php
     session_start();
     require_once("Atheme-XMLRPC.php");
-    $Atheme = new Atheme("127.0.0.1");
+    $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->set("KEY", "VALUE")
     if(!is_array($reply))
     {
@@ -91,7 +91,7 @@ $Atheme->nickserv->setMeta(key, value)
 <?php
     session_start();
     require_once("Atheme-XMLRPC.php");
-    $Atheme = new Atheme("127.0.0.1");
+    $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->setMeta("KEY", "VALUE")
     if(!is_array($reply))
     {
@@ -118,7 +118,7 @@ $Atheme->nickserv->info(account);
 <?php
     session_start();
     require_once("Atheme-XMLRPC.php");
-    $Atheme = new Atheme("127.0.0.1");
+    $Atheme = new Atheme("http://127.0.0.1/xmlrpc");
     $reply = $Atheme->nickserv->info("ACCOUNT");
     if(!is_array($reply))
     {
