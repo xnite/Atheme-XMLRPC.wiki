@@ -14,7 +14,7 @@ $Atheme->hostserv->Request(hostname);
     $Atheme = new Atheme("127.0.0.1");
     $authToken = $Atheme->nickserv->identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->hostserv->request("vhost.here")
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         // do stuff
     }
@@ -24,8 +24,8 @@ $Atheme->hostserv->Request(hostname);
 
 ### Request Output
 
-**Returns**: string  
-**Contents**: Response
+**Returns**: object  
+**Contents**: ReplyObject
 
 ***
 ## Take
@@ -44,7 +44,7 @@ $Atheme->hostserv->Request(hostname);
     $Atheme = new Atheme("127.0.0.1");
     $authToken = $Atheme->nickserv->identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->hostserv->take("offered.vhost.here")
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         // do stuff
     }
@@ -54,8 +54,8 @@ $Atheme->hostserv->Request(hostname);
 
 ### Take Output
 
-**Returns**: string  
-**Contents**: Response
+**Returns**: object  
+**Contents**: ReplyObject
 
 ***
 ### Offer List
@@ -74,7 +74,7 @@ $Atheme->hostserv->Request(hostname);
     $Atheme = new Atheme("127.0.0.1");
     $authToken = $Atheme->nickserv->identify("NICKNAME", "PASSWORD");
     $reply = $Atheme->hostserv->offerlist("vhost.here")
-    if(!is_array($reply))
+    if(is_object($reply))
     {
         // do stuff
     }
@@ -84,5 +84,5 @@ $Atheme->hostserv->Request(hostname);
 
 ### Request Output
 
-**Returns**: string  
-**Contents**: Response
+**Returns**: object  
+**Contents**: ReplyObject
